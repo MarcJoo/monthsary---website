@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(120deg, #fbc2eb 0%, #a6c1ee 100%);
+  overflow: hidden;
+}
+
+/* Card Style */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  max-width: 600px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff6b81;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(45deg, #f78ca0, #fbc2eb);
+}
+
+.message {
+  margin-top: 25px;
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message p {
+  display: none; /* hidden at first */
+  background: rgba(255, 182, 193, 0.2);
+  padding: 12px;
+  border-radius: 12px;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Hearts */
+.hearts::before, .hearts::after {
+  content: "❤️ 💕 💖 💗 💓";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  font-size: 1.5rem;
+  animation: floatHearts 8s linear infinite;
+}
+
+@keyframes floatHearts {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-20px) translateX(-200px); opacity: 0; }
+}
+
+.message {
+  margin-top: 25px;
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: none; /* no height restriction */
+}
